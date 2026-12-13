@@ -1,0 +1,140 @@
+{
+  "profile_id": "target-i5-4570t-16gb-hd4600",
+  "description": "Target constrained Windows 11 Pro desktop profile (UAGS-HB-001 Chapter 3)",
+  "hardware": {
+    "os": "Windows 11 Pro 64-bit",
+    "cpu": "Intel Core i5-4570T @ 2.90 GHz (2 cores / 4 threads)",
+    "ram_gb": 16,
+    "gpu": "Intel HD Graphics 4600 (integrated, shared memory, no AI compute)"
+  },
+  "limits": {
+    "windows_defender_and_os_reserve_gb": 5.0,
+    "heavy_job_classes": [
+      "unity_build",
+      "unity_test",
+      "blender_render",
+      "local_llm_7b",
+      "local_image_gen"
+    ],
+    "max_concurrent_heavy": 1,
+    "max_concurrent_light": 4,
+    "max_concurrent_model_calls": 2,
+    "memory_floor_mb": 2048,
+    "disk_floor_gb": 5,
+    "default_job_timeout_seconds": 900
+  },
+  "capabilities": [
+    {
+      "capability_id": "project_management_db",
+      "label": "LOCAL",
+      "reason": "CPU-light SQLite WAL and local project registry.",
+      "requires": { "ram_gb_min": 1, "gpu_compute": false, "network": false },
+      "fallback": null,
+      "measured_on_target": false
+    },
+    {
+      "capability_id": "workflow_dag_execution",
+      "label": "LOCAL",
+      "reason": "Pure Python DAG validation and orchestration.",
+      "requires": { "ram_gb_min": 1, "gpu_compute": false, "network": false },
+      "fallback": null,
+      "measured_on_target": false
+    },
+    {
+      "capability_id": "job_scheduler",
+      "label": "LOCAL",
+      "reason": "CPU-light SQLite-backed scheduler with memory guard.",
+      "requires": { "ram_gb_min": 1, "gpu_compute": false, "network": false },
+      "fallback": null,
+      "measured_on_target": false
+    },
+    {
+      "capability_id": "git_local_cli",
+      "label": "LOCAL",
+      "reason": "Uses user Git CLI for status, diff, log, and approved commits.",
+      "requires": { "ram_gb_min": 1, "gpu_compute": false, "network": false },
+      "fallback": null,
+      "measured_on_target": false
+    },
+    {
+      "capability_id": "asset_manifest_validation",
+      "label": "LOCAL",
+      "reason": "CPU-light manifest hashing, provenance, and schema checks.",
+      "requires": { "ram_gb_min": 1, "gpu_compute": false, "network": false },
+      "fallback": null,
+      "measured_on_target": false
+    },
+    {
+      "capability_id": "blender_background_scripting",
+      "label": "LIMITED-LOCAL",
+      "reason": "~1-2 GB RAM, 30-120 s startup/op on 2 physical cores.",
+      "requires": { "ram_gb_min": 4, "gpu_compute": false, "network": false },
+      "fallback": "headless_validation_only",
+      "measured_on_target": false
+    },
+    {
+      "capability_id": "blender_workbench_preview",
+      "label": "LIMITED-LOCAL",
+      "reason": "Integrated GPU, low samples (256-512 px Workbench/EEVEE).",
+      "requires": { "ram_gb_min": 4, "gpu_compute": false, "network": false },
+      "fallback": "256x256_preview_png",
+      "measured_on_target": false
+    },
+    {
+      "capability_id": "blender_cycles_gpu_render",
+      "label": "UNSUPPORTED ON TARGET HARDWARE",
+      "reason": "No CUDA/oneAPI-capable GPU present on Intel HD 4600.",
+      "requires": { "ram_gb_min": 8, "gpu_compute": true, "network": false },
+      "fallback": "cycles_cpu_very_low_samples",
+      "measured_on_target": false
+    },
+    {
+      "capability_id": "unity_batchmode_build",
+      "label": "LIMITED-LOCAL",
+      "reason": "Heavy CPU + RAM (1.5-5 GB); serialised to 1 heavy slot at a time.",
+      "requires": { "ram_gb_min": 8, "gpu_compute": false, "network": false },
+      "fallback": "build_one_target_serially",
+      "measured_on_target": false
+    },
+    {
+      "capability_id": "local_llm_3b",
+      "label": "LIMITED-LOCAL",
+      "reason": "3B 4-bit weights need ~2.5 GB and CPU inference on 2 cores is slow but usable for short tasks.",
+      "requires": { "ram_gb_min": 8, "gpu_compute": false, "network": false },
+      "fallback": "template_generator",
+      "measured_on_target": false
+    },
+    {
+      "capability_id": "local_llm_inference_7b",
+      "label": "LIMITED-LOCAL",
+      "reason": "7B 4-bit weights need ~5 GB and 2 CPU cores yield slow token generation; run only when engines are closed.",
+      "requires": { "ram_gb_min": 12, "gpu_compute": false, "network": false },
+      "fallback": "template_or_deterministic_generator",
+      "measured_on_target": false
+    },
+    {
+      "capability_id": "local_llm_13b_plus",
+      "label": "UNSUPPORTED ON TARGET HARDWARE",
+      "reason": "Models >=13B do not fit alongside OS and engines in 16 GB DDR3 without GPU VRAM.",
+      "requires": { "ram_gb_min": 24, "gpu_compute": true, "network": false },
+      "fallback": "remote_provider_if_enabled",
+      "measured_on_target": false
+    },
+    {
+      "capability_id": "remote_llm_provider",
+      "label": "OPTIONAL-REMOTE",
+      "reason": "Off by default; uses user's own API key and user's bill.",
+      "requires": { "ram_gb_min": 1, "gpu_compute": false, "network": true },
+      "fallback": "null_provider_deterministic",
+      "measured_on_target": false
+    },
+    {
+      "capability_id": "multi_project_parallel_builds",
+      "label": "UNSUPPORTED ON TARGET HARDWARE",
+      "reason": "2 physical cores and 16 GB RAM cannot run parallel engine compilers.",
+      "requires": { "ram_gb_min": 32, "gpu_compute": false, "network": false },
+      "fallback": "serial_queue",
+      "measured_on_target": false
+    }
+  ]
+}

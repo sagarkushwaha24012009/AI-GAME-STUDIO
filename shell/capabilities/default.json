@@ -1,0 +1,9 @@
+{
+  "$schema": "https://gen.tauri.app/schemas/2/capability.json",
+  "identifier": "default",
+  "description": "Least-privilege capability scope for UAGS desktop workbench window (Ch. 11)",
+  "windows": ["main"],
+  "permissions": [
+    "core:default"
+  ]
+}

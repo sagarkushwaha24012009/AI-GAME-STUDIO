@@ -1,0 +1,26 @@
+id: wf_open_world_bootstrap
+name: Open-World Survival Bootstrap Check
+version: 1
+limits:
+  max_steps: 10
+  max_wall_clock_seconds: 300
+nodes:
+  - id: inspect_tree
+    type: tool
+    tool: fs.list
+    params:
+      rel_path: "."
+  - id: check_design_doc
+    type: tool
+    tool: fs.read
+    params:
+      rel_path: "Docs/GDD.md"
+  - id: summarize
+    type: agent
+    role: producer
+    objective: "Review initial survival project tree and output next 3 engineering milestones."
+edges:
+  - from: inspect_tree
+    to: check_design_doc
+  - from: check_design_doc
+    to: summarize

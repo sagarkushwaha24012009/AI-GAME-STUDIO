@@ -1,0 +1,14 @@
+defaults:
+  safe: allow
+  impactive: ask
+  restricted: block
+
+overrides:
+  agent.autoapprove_file_write_under: []
+  engine.batch_method: ask
+  git.commit: ask
+  asset.bulk_generate_over: 5
+
+session_grants:
+  enabled: true
+  max_hours: 8

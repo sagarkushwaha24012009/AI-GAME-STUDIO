@@ -1,0 +1,87 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "uags-backend"
+version = "0.1.0"
+description = "Universal AI Game Studio Python FastAPI sidecar backend"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.30.0",
+    "sqlmodel>=0.0.22",
+    "alembic>=1.13.0",
+    "pydantic>=2.7,<3.0",
+    "pydantic-settings>=2.4.0",
+    "httpx>=0.27.0",
+    "structlog>=24.1.0",
+    "psutil>=6.0.0",
+    "pyyaml>=6.0.1",
+    "jsonschema>=4.23.0",
+    "python-multipart>=0.0.9",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.24.0",
+    "pytest-timeout>=2.3.0",
+    "ruff>=0.6.0",
+    "import-linter>=2.0",
+]
+
+[project.scripts]
+uags-backend = "uags.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["uags*"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+markers = [
+    "security: mandatory security acceptance tests",
+    "requires_unity: requires Unity 6 installation",
+    "requires_blender: requires Blender installation",
+]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501"]
+
+[tool.importlinter]
+root_package = "uags"
+include_external_packages = true
+
+[[tool.importlinter.contracts]]
+name = "Domain is pure and independent of infra, adapters, fastapi, sqlmodel"
+type = "forbidden"
+source_modules = [
+    "uags.domain",
+]
+forbidden_modules = [
+    "uags.infra",
+    "uags.adapters",
+    "uags.services",
+    "uags.api",
+    "fastapi",
+    "sqlmodel",
+]
+
+[[tool.importlinter.contracts]]
+name = "API routers do not import concrete engine adapters"
+type = "forbidden"
+source_modules = [
+    "uags.api",
+]
+forbidden_modules = [
+    "uags_unity_adapter",
+    "uags_blender_adapter",
+    "uags_godot_adapter",
+]

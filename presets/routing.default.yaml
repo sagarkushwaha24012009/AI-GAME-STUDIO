@@ -1,0 +1,29 @@
+routes:
+  - match:
+      task: agent.orchestrator
+    require:
+      tool_calling: true
+      min_context: 16000
+    prefer:
+      - ollama
+      - openai_compatible
+  - match:
+      task: agent.fast_classify
+    require:
+      min_context: 4000
+    prefer:
+      - ollama
+      - llama_cpp_server
+  - match:
+      task: embedding.project_index
+    require:
+      embeddings: true
+    prefer:
+      - ollama
+  - match:
+      task: image.concept
+    require:
+      image_generation: true
+    prefer:
+      - openai_compatible
+fallback: null_provider

@@ -1,0 +1,16 @@
+id: open-world-survival
+name: Open-World Survival Starter
+description: Resource gathering, crafting loop, day/night survival HUD, and biome chunk layout.
+version: 1.0.0
+genres:
+  - survival
+  - open-world
+engines:
+  - unity
+  - godot
+  - agnostic
+tags:
+  - crafting
+  - inventory
+  - biomes
+recommended_workflow: default

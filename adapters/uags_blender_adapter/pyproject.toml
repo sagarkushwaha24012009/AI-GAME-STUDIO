@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "uags-blender-adapter"
+version = "0.1.0"
+description = "Blender 3.6 / 4.x headless background CLI adapter for UAGS"
+requires-python = ">=3.11"
+dependencies = ["uags-adapter-api>=0.1.0"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["uags_blender_adapter*"]

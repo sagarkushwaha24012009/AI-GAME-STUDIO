@@ -1,0 +1,51 @@
+name: UAGS CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  backend:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install backend & adapters
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e "backend[dev]"
+          pip install --no-build-isolation --no-deps -e adapters/uags_adapter_api -e adapters/uags_unity_adapter -e adapters/uags_blender_adapter -e adapters/uags_godot_adapter
+      - name: Structure, lint, and import-linter
+        run: |
+          python scripts/check_structure.py
+          ruff check --config backend/pyproject.toml backend/uags adapters
+          lint-imports backend/pyproject.toml
+      - name: Pytest suite
+        run: pytest backend/tests -m "not requires_unity and not requires_blender"
+
+  frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Test & build UI
+        working-directory: ui
+        run: |
+          npm ci
+          npm test
+          npm run build
+
+  shell:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Rust tests
+        working-directory: shell
+        run: cargo test --lib

@@ -1,0 +1,20 @@
+id: wf_puzzle_bootstrap
+name: Puzzle Grid Bootstrap Check
+version: 1
+limits:
+  max_steps: 10
+  max_wall_clock_seconds: 300
+nodes:
+  - id: inspect_tree
+    type: tool
+    tool: fs.list
+    params:
+      rel_path: "."
+  - id: check_design_doc
+    type: tool
+    tool: fs.read
+    params:
+      rel_path: "Docs/GDD.md"
+edges:
+  - from: inspect_tree
+    to: check_design_doc

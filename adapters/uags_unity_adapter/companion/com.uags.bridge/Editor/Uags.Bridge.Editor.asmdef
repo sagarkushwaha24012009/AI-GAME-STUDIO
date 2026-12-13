@@ -1,0 +1,6 @@
+{
+  "name": "Uags.Bridge.Editor",
+  "rootNamespace": "Uags.Bridge",
+  "includePlatforms": ["Editor"],
+  "autoReferenced": true
+}

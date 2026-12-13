@@ -1,0 +1,23 @@
+folders:
+  - Assets/Art/Tiles
+  - Assets/Audio/UI
+  - Assets/Levels
+  - Assets/Scenes
+  - Assets/Scripts/Grid
+  - Assets/Scripts/Solver
+  - Assets/Scripts/UI
+  - Docs
+starter_files:
+  Docs/GDD.md: |
+    # Puzzle Grid — Design Overview
+
+    ## Core Loop
+    Inspect Board -> Plan Moves -> Execute Turn -> Undo / Verify Solution.
+
+    ## Determinism Rules
+    - Store grid state transitions as pure command objects for exact step-by-step undo.
+    - Validate every level with an offline BFS/DFS solvability check.
+  README.md: |
+    # Puzzle Grid Project
+
+    Scaffolded by Universal AI Game Studio (`puzzle-grid` template).

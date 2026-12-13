@@ -1,0 +1,25 @@
+folders:
+  - Assets/Art/Environment
+  - Assets/Art/Props
+  - Assets/Audio/Ambience
+  - Assets/Prefabs/Items
+  - Assets/Scenes
+  - Assets/Scripts/Core
+  - Assets/Scripts/Survival
+  - Assets/Scripts/UI
+  - Docs
+starter_files:
+  Docs/GDD.md: |
+    # Open-World Survival — Design Overview
+
+    ## Core Loop
+    Gather -> Craft -> Shelter -> Explore -> Survive Night.
+
+    ## Initial Milestones
+    1. Player controller + stamina/hunger vitals
+    2. Gatherable resource nodes + inventory slots
+    3. Basic campfire & shelter crafting recipes
+  README.md: |
+    # Open-World Survival Project
+
+    Scaffolded by Universal AI Game Studio (`open-world-survival` template).

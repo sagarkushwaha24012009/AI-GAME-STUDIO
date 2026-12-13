@@ -1,0 +1,23 @@
+folders:
+  - Assets/Art/Architecture
+  - Assets/Audio/SFX
+  - Assets/Audio/Tension
+  - Assets/Scenes
+  - Assets/Scripts/Interaction
+  - Assets/Scripts/Narrative
+  - Assets/Scripts/Atmosphere
+  - Docs
+starter_files:
+  Docs/GDD.md: |
+    # Horror Walking Simulator — Design Overview
+
+    ## Core Loop
+    Explore -> Inspect Clues -> Trigger Environmental Shift -> Uncover Story.
+
+    ## Audio & Pacing Rules
+    - Maintain baseline ambient bed under -18 LUFS.
+    - Gate scare triggers behind cooldowns to prevent fatigue.
+  README.md: |
+    # Horror Walking Simulator Project
+
+    Scaffolded by Universal AI Game Studio (`horror-walking-sim` template).

@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-12-13",
+  "note": "Curated offline repository catalogue (Ch. 43). Entries are informational and never auto-cloned without explicit user action and licence verification.",
+  "entries": [
+    {
+      "id": "godot-engine",
+      "name": "Godot Engine",
+      "category": "engine",
+      "engines": ["godot"],
+      "licence": "MIT",
+      "commercial_use": "allowed",
+      "url": "https://github.com/godotengine/godot",
+      "summary": "Multi-platform 2D and 3D open-source game engine.",
+      "tags": ["engine", "2d", "3d", "mit"],
+      "safety_note": "Verify release checksums on official downloads."
+    },
+    {
+      "id": "ink-narrative",
+      "name": "Ink Narrative Scripting Language",
+      "category": "narrative",
+      "engines": ["unity", "godot", "agnostic"],
+      "licence": "MIT",
+      "commercial_use": "allowed",
+      "url": "https://github.com/inkle/ink",
+      "summary": "Interactive narrative scripting language with Unity & Godot integrations.",
+      "tags": ["dialogue", "narrative", "branching"],
+      "safety_note": "Pinned version recommended; inspect native runtime plugins before importing."
+    },
+    {
+      "id": "yarnspinner-unity",
+      "name": "Yarn Spinner for Unity",
+      "category": "narrative",
+      "engines": ["unity"],
+      "licence": "MIT",
+      "commercial_use": "allowed",
+      "url": "https://github.com/YarnSpinnerTool/YarnSpinner-Unity",
+      "summary": "Dialogue system designed for games with simple screenplay-style syntax.",
+      "tags": ["dialogue", "unity", "localization"],
+      "safety_note": "Install via UPM scoped registry or pinned release tag."
+    },
+    {
+      "id": "godot-dialogue-manager",
+      "name": "Godot Dialogue Manager",
+      "category": "narrative",
+      "engines": ["godot"],
+      "licence": "MIT",
+      "commercial_use": "allowed",
+      "url": "https://github.com/nathanhoad/godot_dialogue_manager",
+      "summary": "Nonlinear dialogue addon for Godot 4.",
+      "tags": ["dialogue", "godot", "addon"],
+      "safety_note": "Pin addon release compatible with Godot 4.x."
+    },
+    {
+      "id": "unitask-async",
+      "name": "UniTask",
+      "category": "framework",
+      "engines": ["unity"],
+      "licence": "MIT",
+      "commercial_use": "allowed",
+      "url": "https://github.com/Cysharp/UniTask",
+      "summary": "Zero-allocation async/await integration for Unity C#.",
+      "tags": ["csharp", "async", "performance", "unity"],
+      "safety_note": "Compatible with Unity 6; use official UPM git tag."
+    },
+    {
+      "id": "blender-gltf-io",
+      "name": "Khronos glTF Blender I/O",
+      "category": "pipeline",
+      "engines": ["blender", "unity", "godot"],
+      "licence": "Apache-2.0",
+      "commercial_use": "allowed",
+      "url": "https://github.com/KhronosGroup/glTF-Blender-IO",
+      "summary": "Official glTF 2.0 importer and exporter shipped with Blender.",
+      "tags": ["gltf", "glb", "blender", "export"],
+      "safety_note": "Bundled with Blender 3.6/4.x; matches UAGS Blender adapter defaults."
+    },
+    {
+      "id": "kenney-starter-packs",
+      "name": "Kenney Public Domain Game Assets Index",
+      "category": "assets",
+      "engines": ["unity", "godot", "blender", "agnostic"],
+      "licence": "CC0-1.0",
+      "commercial_use": "allowed",
+      "url": "https://kenney.nl/assets",
+      "summary": "Curated CC0 2D/3D/UI/audio starter kits ideal for greyboxing and MVP validation.",
+      "tags": ["cc0", "sprites", "models", "audio", "greybox"],
+      "safety_note": "CC0 public domain; record pack version in AssetLicenceRow."
+    },
+    {
+      "id": "limboai-godot",
+      "name": "LimboAI Behavior Trees & HSM",
+      "category": "ai",
+      "engines": ["godot"],
+      "licence": "MIT",
+      "commercial_use": "allowed",
+      "url": "https://github.com/limbonaut/limboai",
+      "summary": "Behavior Trees and State Machines plugin for Godot 4.",
+      "tags": ["ai", "behavior-tree", "fsm", "godot"],
+      "safety_note": "GDExtension native binary; verify OS/architecture compatibility."
+    },
+    {
+      "id": "godot-terrain3d",
+      "name": "Terrain3D",
+      "category": "environment",
+      "engines": ["godot"],
+      "licence": "MIT",
+      "commercial_use": "allowed",
+      "url": "https://github.com/TokisanGames/Terrain3D",
+      "summary": "High-performance editable terrain system for Godot 4.",
+      "tags": ["terrain", "open-world", "godot", "3d"],
+      "safety_note": "Heavy GPU usage; test against HD 4600 budget limits."
+    },
+    {
+      "id": "unity-open-projects-chop-chop",
+      "name": "Unity Open Project #1: Chop Chop",
+      "category": "reference",
+      "engines": ["unity"],
+      "licence": "Apache-2.0",
+      "commercial_use": "allowed",
+      "url": "https://github.com/UnityTechnologies/open-project-1",
+      "summary": "Reference action-adventure architecture demonstrating ScriptableObject channels.",
+      "tags": ["reference", "architecture", "unity"],
+      "safety_note": "Reference architecture only; verify assets licence separately if reusing art."
+    }
+  ]
+}

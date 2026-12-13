@@ -1,0 +1,10 @@
+tasks:
+  - title: Build deterministic 2D grid model with undo command stack
+    role: gameplay_systems
+    priority: 1
+  - title: Author 5 starter puzzle level JSON definitions
+    role: level_designer
+    priority: 2
+  - title: Add level solvability unit tests
+    role: qa_tester
+    priority: 2

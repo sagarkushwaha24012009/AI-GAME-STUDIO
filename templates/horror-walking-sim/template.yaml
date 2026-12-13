@@ -1,0 +1,16 @@
+id: horror-walking-sim
+name: Horror Walking Simulator Starter
+description: Atmospheric first-person exploration, interactable clues, audio triggers, and flashlight pacing.
+version: 1.0.0
+genres:
+  - horror
+  - narrative
+engines:
+  - unity
+  - godot
+  - agnostic
+tags:
+  - lighting
+  - audio-triggers
+  - narrative
+recommended_workflow: default

@@ -1,0 +1,7 @@
+{
+  "name": "com.uags.bridge",
+  "version": "0.1.0",
+  "displayName": "UAGS Unity Headless Bridge",
+  "description": "Batchmode entrypoints for Universal AI Game Studio inspection and verified builds.",
+  "unity": "6000.0"
+}

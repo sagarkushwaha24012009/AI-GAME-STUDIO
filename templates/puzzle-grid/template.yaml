@@ -1,0 +1,16 @@
+id: puzzle-grid
+name: Puzzle Grid Starter
+description: Deterministic tile-grid puzzle mechanics with exact undo stack, level validator, and win detection.
+version: 1.0.0
+genres:
+  - puzzle
+  - strategy
+engines:
+  - unity
+  - godot
+  - agnostic
+tags:
+  - grid
+  - undo
+  - determinism
+recommended_workflow: default

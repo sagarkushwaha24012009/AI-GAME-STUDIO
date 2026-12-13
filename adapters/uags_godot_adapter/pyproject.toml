@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "uags-godot-adapter"
+version = "0.1.0"
+description = "Godot 4 skeleton adapter for UAGS"
+requires-python = ">=3.11"
+dependencies = ["uags-adapter-api>=0.1.0"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["uags_godot_adapter*"]

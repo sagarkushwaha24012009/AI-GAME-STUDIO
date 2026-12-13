@@ -1,0 +1,2 @@
+[console_scripts]
+uags-backend = uags.__main__:main

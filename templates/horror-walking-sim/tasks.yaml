@@ -1,0 +1,13 @@
+tasks:
+  - title: Implement first-person raycast interactable system
+    role: gameplay_systems
+    priority: 1
+  - title: Author atmospheric lighting and fog presets
+    role: level_designer
+    priority: 2
+  - title: Build spatial audio trigger volumes
+    role: audio_director
+    priority: 2
+  - title: Draft inspectable note and clue database
+    role: narrative_designer
+    priority: 3

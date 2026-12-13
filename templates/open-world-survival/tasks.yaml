@@ -1,0 +1,13 @@
+tasks:
+  - title: Define player survival stats (health, hunger, stamina)
+    role: gameplay_systems
+    priority: 1
+  - title: Build gatherable resource nodes and drop table
+    role: gameplay_systems
+    priority: 2
+  - title: Create crafting recipe JSON/ScriptableObject schema
+    role: tech_designer
+    priority: 2
+  - title: Wire survival HUD bars and inventory grid
+    role: ui_ux_designer
+    priority: 3

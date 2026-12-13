@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "uags-adapter-api"
+version = "0.1.0"
+description = "Engine-neutral adapter protocol for Universal AI Game Studio"
+requires-python = ">=3.11"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["uags_adapter_api*"]
